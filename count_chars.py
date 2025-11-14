@@ -5,17 +5,18 @@
 #
 
 
-frase = input()
-
-frase_lista = frase.split()
+frase = input().split()
 dicionario = {}
 
-for i in range(len(frase_lista)):
-    num_chars = 0
-    palavra = frase_lista[i]
-    for char in range(len(palavra)):
-        char = palavra[char]
-        num_chars += 1
-    dicionario[palavra] = num_chars
+"""
+# enumerate substitui isto:
+
+for i in range(len(frase)):
+    palavra = frase[i]
+"""
+for i, palavra in enumerate(frase):
+    dicionario[palavra] = len(palavra)
 
 print(dicionario)
+
+

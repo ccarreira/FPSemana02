@@ -1,50 +1,40 @@
 """
-solicita duas palavras e em seguida imºrime a intersecao dos caracteres presentes nas palavras
+solicita duas palavras e em seguida imprime a intersecao dos caracteres presentes nas palavras
 por ordem alfabetica, maiusculas e minusculas sao caracteres diferentes
 Utilize a logica de sets
 
+Input:
 Orangotangos
 Ornitorrinco
 
+Output:
 nOort
 
 """
-
 palavra1 = input()
 palavra2 = input()
 
 letras_em_comum = set()
-letras_em_comum_print = ""
 _lista_chars = set()
 _lista_chars2 = set()
-last_char = ""
-
-for char in range(len(palavra1)):
-    _lista_chars.add(palavra1[char])
-
-for char in range(len(palavra2)):
-    _lista_chars2.add(palavra2[char])
-
-#letras em comum
-for char in _lista_chars:
-    if char in _lista_chars2:
-        letras_em_comum.add(char)
 
 
+for char in palavra1:
+    _lista_chars.add(char)
+#print(_lista_chars)
+
+for char in palavra2:
+    _lista_chars2.add(char)
+#print(_lista_chars2)
+
+letras_em_comum = _lista_chars.intersection(_lista_chars2)
+
+lista = sorted(letras_em_comum, key=lambda c: (c.lower(), c))
 
 # Faz string
-for char in letras_em_comum:
-    if char < last_char:
-        last_char = char
+letras_em_comum_print = ""
+for char in lista:
+    letras_em_comum_print += char
 
-letras_em_comum_print += char
-
-
-"""        
-for char in letras_em_comum:
-        letras_em_comum_print += char
-"""      
-
-    
 print(letras_em_comum_print)
 
